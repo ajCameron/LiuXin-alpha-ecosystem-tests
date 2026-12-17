@@ -1,0 +1,245 @@
+name: Published Ecosystem
+
+on:
+  workflow_dispatch:
+    inputs:
+      index:
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+      lane:
+        type: choice
+        options: [both, pinned, latest]
+        default: both
+      resolve_lock:
+        type: boolean
+        default: false
+        description: Resolve the baseline's candidate versions and emit a new lock
+  workflow_call:
+    inputs:
+      ecosystem_ref:
+        type: string
+        required: true
+        description: Immutable ecosystem-tests commit containing the candidate manifest and lock
+      index:
+        type: string
+        default: testpypi
+      candidate_repository:
+        type: string
+        default: ''
+        description: Optional module repository whose proposed package metadata must match
+      candidate_ref:
+        type: string
+        default: ''
+        description: Immutable commit in candidate_repository
+      candidate_project:
+        type: string
+        default: pyproject.toml
+        description: Relative package manifest inside candidate_repository
+  schedule:
+    - cron: '23 3 * * *'
+  pull_request:
+  push:
+    paths:
+      - 'ecosystem/**'
+      - 'pyproject.toml'
+      - 'requirements*.txt'
+      - 'scripts/*ecosystem*'
+      - 'scripts/ecosystem/**'
+      - '.github/workflows/ecosystem.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    outputs:
+      upgrade: ${{ steps.scope.outputs.upgrade }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ajCameron/LiuXin-alpha-ecosystem-tests
+          ref: ${{ inputs.ecosystem_ref || github.sha }}
+      - id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          ECOSYSTEM_REF: ${{ inputs.ecosystem_ref }}
+          CANDIDATE_REPOSITORY: ${{ inputs.candidate_repository }}
+          CANDIDATE_REF: ${{ inputs.candidate_ref }}
+          CANDIDATE_PROJECT: ${{ inputs.candidate_project || 'pyproject.toml' }}
+        run: |
+          if [[ -n "$ECOSYSTEM_REF" && ! "$ECOSYSTEM_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'ecosystem_ref must be a full immutable commit SHA' >&2
+            exit 1
+          fi
+          if [[ -n "$CANDIDATE_REPOSITORY" || -n "$CANDIDATE_REF" ]]; then
+            if [[ ! "$CANDIDATE_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ || ! "$CANDIDATE_REF" =~ ^[0-9a-f]{40}$ ]]; then
+              echo 'candidate_repository and a full candidate_ref are required together' >&2
+              exit 1
+            fi
+          fi
+          python - <<'PYTHON'
+          import os, pathlib
+          path = pathlib.PurePosixPath(os.environ['CANDIDATE_PROJECT'])
+          if path.is_absolute() or '..' in path.parts or str(path) == '.' or '\\' in str(path):
+              raise SystemExit('candidate_project must be a relative package manifest')
+          PYTHON
+          if [[ -n "$ECOSYSTEM_REF" || "$EVENT_NAME" != pull_request ]]; then
+            echo 'upgrade=true' >> "$GITHUB_OUTPUT"
+          else
+            git fetch --depth=1 origin "$BASE_SHA"
+            python - <<'PY'
+          import os, pathlib, subprocess
+          paths = subprocess.check_output(['git', 'diff', '--name-only', os.environ['BASE_SHA'], 'HEAD'], text=True).splitlines()
+          exact = {'pyproject.toml', 'requirements.txt', 'requirements-dev.txt', '.github/workflows/ecosystem.yml', 'scripts/run_ecosystem_tests.py', 'scripts/verify_ecosystem_gate.py'}
+          upgrade = any(p in exact or p.startswith(('ecosystem/', 'scripts/ecosystem/')) for p in paths)
+          with pathlib.Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              output.write('upgrade=' + str(upgrade).lower() + '\n')
+          PY
+          fi
+
+  harness:
+    needs: scope
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ajCameron/LiuXin-alpha-ecosystem-tests
+          ref: ${{ inputs.ecosystem_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check scripts
+      - run: python -m ruff format --check scripts
+      - run: python -m pytest -q
+
+  pinned:
+    name: Pinned ecosystem upgrade gate
+    if: inputs.lane != 'latest' && needs.scope.outputs.upgrade == 'true'
+    needs: [harness, scope]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: liuxin_test
+          POSTGRES_PASSWORD: liuxin_test
+          POSTGRES_DB: liuxin_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U liuxin_test -d liuxin_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ajCameron/LiuXin-alpha-ecosystem-tests
+          ref: ${{ inputs.ecosystem_ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.13
+            3.14
+      - name: Install controller and local service tools
+        run: |
+          python -m pip install 'packaging>=24,<27'
+          sudo apt-get update
+          sudo apt-get install -y qbittorrent-nox squashfs-tools e2fsprogs wget p7zip-full unrar-free
+      - name: Run pinned candidate
+        env:
+          ECOSYSTEM_INDEX: ${{ inputs.index || 'testpypi' }}
+          RESOLVE_LOCK: ${{ inputs.resolve_lock || false }}
+          LIUXIN_TEST_POSTGRES_URL: postgresql://liuxin_test:liuxin_test@localhost:5432/liuxin_test
+          LIUXIN_TEST_QBITTORRENT: /usr/bin/qbittorrent-nox
+        run: |
+          args=()
+          if [[ "$RESOLVE_LOCK" == true ]]; then args+=(--resolve-lock); fi
+          python scripts/run_ecosystem_tests.py --lane pinned --index "$ECOSYSTEM_INDEX" \
+            --output "$RUNNER_TEMP/ecosystem-pinned" "${args[@]}"
+      - name: Check out proposed module metadata
+        if: inputs.candidate_repository != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.candidate_repository }}
+          ref: ${{ inputs.candidate_ref }}
+          path: candidate-project
+          persist-credentials: false
+      - name: Verify evidence matches candidate
+        if: success() && inputs.resolve_lock != true
+        env:
+          CANDIDATE_REPOSITORY: ${{ inputs.candidate_repository }}
+          CANDIDATE_PROJECT: ${{ inputs.candidate_project || 'pyproject.toml' }}
+        run: |
+          args=()
+          if [[ -n "$CANDIDATE_REPOSITORY" ]]; then
+            args+=(--project "candidate-project/$CANDIDATE_PROJECT")
+          fi
+          python scripts/verify_ecosystem_gate.py \
+            --report "$RUNNER_TEMP/ecosystem-pinned/report.json" \
+            --manifest ecosystem/manifest.json --lock ecosystem/baseline.json "${args[@]}"
+      - name: Publish summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/ecosystem-pinned/summary.md" ]]; then
+            cat "$RUNNER_TEMP/ecosystem-pinned/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecosystem-pinned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ecosystem-pinned
+          retention-days: 90
+          if-no-files-found: error
+
+  latest:
+    name: Latest ecosystem compatibility (advisory)
+    if: inputs.ecosystem_ref == '' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.lane != 'pinned'))
+    needs: harness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: liuxin_test
+          POSTGRES_PASSWORD: liuxin_test
+          POSTGRES_DB: liuxin_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U liuxin_test -d liuxin_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.13
+            3.14
+      - run: |
+          python -m pip install 'packaging>=24,<27'
+          sudo apt-get update
+          sudo apt-get install -y qbittorrent-nox squashfs-tools e2fsprogs wget p7zip-full unrar-free
+      - name: Test newest eligible versions
+        env:
+          ECOSYSTEM_INDEX: ${{ inputs.index || 'testpypi' }}
+          LIUXIN_TEST_POSTGRES_URL: postgresql://liuxin_test:liuxin_test@localhost:5432/liuxin_test
+          LIUXIN_TEST_QBITTORRENT: /usr/bin/qbittorrent-nox
+        run: >-
+          python scripts/run_ecosystem_tests.py --lane latest --index "$ECOSYSTEM_INDEX"
+          --output "$RUNNER_TEMP/ecosystem-latest"
+      - name: Publish summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/ecosystem-latest/summary.md" ]]; then
+            cat "$RUNNER_TEMP/ecosystem-latest/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecosystem-latest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ecosystem-latest
+          retention-days: 90
+          if-no-files-found: error

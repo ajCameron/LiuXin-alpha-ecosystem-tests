@@ -1,0 +1,6090 @@
+{
+  "schema_version": 1,
+  "repositories": {
+    "LiuXin-alpha": {
+      "patterns": [
+        "pyproject.toml",
+        "examples/plugins/*/pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-plugins": {
+      "patterns": [
+        "pyproject.toml",
+        "examples/*/pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-providers": {
+      "patterns": [
+        "*/pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-plugins-compression": {
+      "patterns": [
+        "pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-rust": {
+      "patterns": [
+        "pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-torrent": {
+      "patterns": [
+        "pyproject.toml",
+        "worker/pyproject.toml"
+      ]
+    },
+    "LiuXin-alpha-calibre-plugin-ports": {
+      "patterns": [
+        "ports/*/pyproject.toml"
+      ]
+    }
+  },
+  "environments": {
+    "host": {
+      "python": "3.14",
+      "test_requirements": [
+        "pytest>=8,<10",
+        "packaging>=24,<27",
+        "clint>=0.5",
+        "apsw>=3.45,<4",
+        "pip>=25,<27"
+      ],
+      "build_requirements": [
+        "setuptools>=77",
+        "wheel",
+        "pip>=25,<27"
+      ]
+    },
+    "worker": {
+      "python": "3.13",
+      "test_requirements": [
+        "pip>=25,<27"
+      ],
+      "build_requirements": [
+        "setuptools>=77",
+        "wheel",
+        "pip>=25,<27"
+      ]
+    },
+    "sdk": {
+      "python": "3.14",
+      "packages": [
+        "liuxin-alpha-plugins",
+        "liuxin-api-example"
+      ],
+      "test_requirements": [
+        "pytest>=8,<10",
+        "docutils>=0.22,<0.24",
+        "packaging>=24,<27",
+        "pip>=25,<27"
+      ],
+      "build_requirements": [
+        "setuptools>=77",
+        "wheel",
+        "pip>=25,<27"
+      ]
+    }
+  },
+  "packages": [
+    {
+      "name": "liuxin-alpha",
+      "repository": "LiuXin-alpha",
+      "project": ".",
+      "extras": [
+        "archives",
+        "conversion",
+        "encryption",
+        "pdf",
+        "plugin-install",
+        "postgres",
+        "s3",
+        "search",
+        "test",
+        "typing"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "local-files": "LiuXin_alpha.plugins.provider_builtins:local_files",
+          "opds": "LiuXin_alpha.plugins.provider_builtins:opds"
+        },
+        "liuxin.provider_descriptors": {
+          "opds": "LiuXin_alpha.plugins.management:opds.json",
+          "local-files": "LiuXin_alpha.plugins.management:local_files.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha",
+        "past"
+      ],
+      "suites": [
+        "liuxin-alpha",
+        "host-source-checks"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "chardet>=5.0",
+        "cssselect>=1.2",
+        "lxml>=5.0",
+        "numpy>=1.26",
+        "python-dateutil>=2.8"
+      ],
+      "optional_dependencies": {
+        "plugin-install": [
+          "pip>=25,<27",
+          "packaging>=24,<27"
+        ],
+        "test": [
+          "pytest>=7.4",
+          "pytest-json-report>=1.5",
+          "pytest-xdist>=3.5",
+          "PyYAML>=6,<7",
+          "markdown-it-py>=3,<5",
+          "py7zr>=1.1.3,<2",
+          "pycdlib>=1.20,<2",
+          "rarfile>=4.5,<5",
+          "ruff==0.16.5"
+        ],
+        "search": [
+          "rapidfuzz>=3.9",
+          "regex>=2024.5"
+        ],
+        "postgres": [
+          "psycopg2-binary>=2.9"
+        ],
+        "s3": [
+          "boto3>=1.35,<2"
+        ],
+        "encryption": [
+          "cryptography>=43,<47"
+        ],
+        "pdf": [
+          "pypdf>=6.1.3,<7"
+        ],
+        "archives": [
+          "py7zr>=1.1.3,<2",
+          "pycdlib>=1.20,<2",
+          "rarfile>=4.5,<5"
+        ],
+        "conversion": [
+          "cssutils>=2.11,<3",
+          "Pillow>=10,<13",
+          "regex>=2024.5"
+        ],
+        "typing": [
+          "apsw>=3.45,<4",
+          "psycopg2-binary>=2.9",
+          "basedpyright>=1.39,<2",
+          "libcst>=1.8,<2",
+          "mypy>=1.20,<3",
+          "types-psycopg2>=2.9,<3",
+          "ruff==0.16.5"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-access-aide",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/access-aide",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-access-aide"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-adlibris",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/adlibris",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-adlibris"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-annotations",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/annotations",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-annotations"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-anobii-fetcher",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/anobii-fetcher",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-anobii-fetcher"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-antikvarium",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/antikvarium",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-antikvarium"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-apnx-generator",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/apnx-generator",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-apnx-generator"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-apple-books-covers",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/apple-books-covers",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-apple-books-covers"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-audio-m3u",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/audio-m3u",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-audio-m3u"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-audiobook-duration",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/audiobook-duration",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-audiobook-duration"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "mutagen>=1.47,<2"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-author-book-count",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/author-book-count",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-author-book-count"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-author-book-count-hierarchy",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/author-book-count-hierarchy",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-author-book-count-hierarchy"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-author-book-count==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-babelio-db",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/babelio-db",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-babelio-db"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-baen",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/baen",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-baen"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-barnes-noble",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/barnes-noble",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-barnes-noble"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-beam-ebooks",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/beam-ebooks",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-beam-ebooks"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-bertrand",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/bertrand",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-bertrand"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-biblionet-gr",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/biblionet-gr",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-biblionet-gr"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-biblionetka",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/biblionetka",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-biblionetka"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-bokon",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/bokon",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-bokon"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-bokus",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/bokus",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-bokus"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-bol-nl",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/bol-nl",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-bol-nl"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-buecher-de",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/buecher-de",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-buecher-de"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-bulk-img-resizer",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/bulk-img-resizer",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-bulk-img-resizer"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7",
+        "Pillow>=12,<13"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-catawiki",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/catawiki",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-catawiki"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-chinese-conversion",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/chinese-conversion",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-chinese-conversion"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-chinese-text-conversion",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/chinese-text-conversion",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-chinese-text-conversion"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-clean-comments",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/clean-comments",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-clean-comments"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-clean-metadata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/clean-metadata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-clean-metadata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "liuxin-alpha-calibre-csv-update-metadata==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-comments-cleaner",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/comments-cleaner",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-comments-cleaner"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-count-pages",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/count-pages",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-count-pages"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-csv-update-metadata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/csv-update-metadata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-csv-update-metadata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "liuxin-alpha-calibre-kepub-writer==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-databazeknih",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/databazeknih",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-databazeknih"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-delfi",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/delfi",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-delfi"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-diaps-toolbag",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/diaps-toolbag",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-diaps-toolbag"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "tinycss2==1.4.0",
+        "webencodings==0.6.1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-dnb-de",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/dnb-de",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-dnb-de"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-douban-books",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/douban-books",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-douban-books"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-embed-comic-metadata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/embed-comic-metadata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-embed-comic-metadata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-english-noun-frequency",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/english-noun-frequency",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-english-noun-frequency"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epub-extended-metadata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epub-extended-metadata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epub-extended-metadata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epub-merge",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epub-merge",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epub-merge"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epub-split",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epub-split",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epub-split"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "html5lib>=1.1,<2"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epub-support",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epub-support",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epub-support"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-alpha-calibre-epubcheck",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epubcheck",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epubcheck"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epubsana",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epubsana",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epubsana"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel",
+          "liuxin-alpha-calibre-epubcheck==0.1.0a1"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epubveri",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epubveri",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epubveri"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-epubveri-library",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/epubveri-library",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-epubveri-library"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epubveri==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-evrit",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/evrit",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-evrit"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-ex-libris",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/ex-libris",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-ex-libris"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "liuxin-alpha-calibre-epubcheck==0.1.0a1",
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-extract-isbn",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/extract-isbn",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-extract-isbn"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-extract-ris-citations",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/extract-ris-citations",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-extract-ris-citations"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-fantastic-fiction",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/fantastic-fiction",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-fantastic-fiction"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-fantastic-fiction-adults",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/fantastic-fiction-adults",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-fantastic-fiction-adults"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-fictiondb",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/fictiondb",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-fictiondb"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-find-duplicates",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/find-duplicates",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-find-duplicates"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-generate-cover",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/generate-cover",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-generate-cover"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "Pillow>=12,<13",
+        "fonttools>=4.60,<5"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-goldendict-bridge",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/goldendict-bridge",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-goldendict-bridge"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-goodreads",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/goodreads",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-goodreads"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-highlights-to-obsidian",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/highlights-to-obsidian",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-highlights-to-obsidian"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-annotations==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-hyphenate-this",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/hyphenate-this",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-hyphenate-this"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "pyphen==0.19.0"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-inmondadori",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/inmondadori",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-inmondadori"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-isfdb3",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/isfdb3",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-isfdb3"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kepub-input",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kepub-input",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kepub-input"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kepub-output",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kepub-output",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kepub-output"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kepub-reader",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kepub-reader",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kepub-reader"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "beautifulsoup4>=4.12,<5"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kepub-writer",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kepub-writer",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kepub-writer"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "beautifulsoup4>=4.12,<5",
+          "Pillow>=12,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kepubverto",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kepubverto",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kepubverto"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel",
+          "liuxin-alpha-calibre-epubcheck==0.1.0a1"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kindle-popup-footnotes",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kindle-popup-footnotes",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kindle-popup-footnotes"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-kindle-reading-dashboard",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/kindle-reading-dashboard",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-kindle-reading-dashboard"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-koreader-sync",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/koreader-sync",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-koreader-sync"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-language-cleaner",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/language-cleaner",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-language-cleaner"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-language-tool",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/language-tool",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-language-tool"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "lxml>=5,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-legie",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/legie",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-legie"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-library-codes-sru",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/library-codes-sru",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-library-codes-sru"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-library-gems",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/library-gems",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-library-gems"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-library-support",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/library-support",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-library-support"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "lxml>=6,<7",
+        "beautifulsoup4>=4.12,<5"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-librarything-match",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/librarything-match",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-librarything-match"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-lubimyczytac",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/lubimyczytac",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-lubimyczytac"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-markdown",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/markdown",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-markdown"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel",
+          "lxml==6.2.1"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-markdown-output",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/markdown-output",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-markdown-output"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "beautifulsoup4>=4.12,<5",
+          "cssutils>=2.11,<3"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-martinus",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/martinus",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-martinus"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-mass-search-replace",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/mass-search-replace",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-mass-search-replace"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "regex==2026.12.10"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-metadata-support",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/metadata-support",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-metadata-support"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-modify-epub",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/modify-epub",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-modify-epub"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "liuxin-alpha-calibre-kepub-input==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-moly-hu",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/moly-hu",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-moly-hu"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-moon-reader-annotations",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/moon-reader-annotations",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-moon-reader-annotations"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel",
+          "lxml>=6,<7"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-mp3-audiobook-metadata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/mp3-audiobook-metadata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-mp3-audiobook-metadata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "mutagen==1.47.0",
+        "Pillow>=10,<13"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-nasa-sti",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/nasa-sti",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-nasa-sti"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-noosfere-db",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/noosfere-db",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-noosfere-db"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-ocrthispdf",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/ocrthispdf",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-ocrthispdf"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "tree-sitter==0.27.0",
+        "tree-sitter-html==0.23.2",
+        "tree-sitter-xml==0.7.0"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel",
+          "lxml==6.2.1"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-opf-helper",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/opf-helper",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-opf-helper"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-opml-importer",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/opml-importer",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-opml-importer"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "lxml>=5,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-otters-toolbag",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/otters-toolbag",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-otters-toolbag"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "lxml==6.2.1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-perrypedia",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/perrypedia",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-perrypedia"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-pitaval",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/pitaval",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-pitaval"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-prettify-cover",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/prettify-cover",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-prettify-cover"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "Pillow>=12,<13"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-public-gr",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/public-gr",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-public-gr"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-qr-tracker-filidel",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/qr-tracker-filidel",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-qr-tracker-filidel"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7",
+        "qrcode==8.2",
+        "pillow==12.3.0"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "zxing-cpp==3.2.2",
+          "liuxin-alpha-calibre-epubcheck==0.1.0a1",
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-quality-check",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/quality-check",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-quality-check"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-reformat-epub",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/reformat-epub",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-reformat-epub"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "liuxin-alpha-calibre-epubcheck==0.1.0a1",
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-resize-cover",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/resize-cover",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-resize-cover"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "Pillow>=12,<13",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-scramble-ebook",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/scramble-ebook",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-scramble-ebook"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-sergius-kobo-annotations",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/sergius-kobo-annotations",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-sergius-kobo-annotations"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-sf-leihbuch",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/sf-leihbuch",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-sf-leihbuch"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-skoob-books",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/skoob-books",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-skoob-books"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-smashwords",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/smashwords",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-smashwords"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-standard-ebooks",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/standard-ebooks",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-standard-ebooks"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-text-diff",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/text-diff",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-text-diff"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-library-support==0.1.0a1",
+        "liuxin-alpha-calibre-epub-support==0.1.0a1",
+        "lxml>=6,<7"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2",
+          "setuptools>=77",
+          "wheel"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-wikidata",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/wikidata",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-wikidata"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "rdflib==7.1.4",
+          "pyparsing==3.2.3",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-calibre-wolnelektury",
+      "repository": "LiuXin-alpha-calibre-plugin-ports",
+      "project": "ports/wolnelektury",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_calibre_ports"
+      ],
+      "suites": [
+        "liuxin-alpha-calibre-wolnelektury"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3",
+        "liuxin-alpha-calibre-metadata-support==0.1.0a1"
+      ],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha==0.0.0",
+          "Pillow>=10,<13"
+        ],
+        "test": [
+          "pytest>=8",
+          "build>=1.2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-plugins",
+      "repository": "LiuXin-alpha-plugins",
+      "project": ".",
+      "extras": [
+        "quality",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [
+        "release"
+      ],
+      "environment": "host",
+      "imports": [
+        "LiuXin_alpha_plugins"
+      ],
+      "suites": [
+        "liuxin-alpha-plugins"
+      ],
+      "dependencies": [],
+      "optional_dependencies": {
+        "test": [
+          "pytest>=7.4",
+          "docutils>=0.22,<0.24"
+        ],
+        "quality": [
+          "ruff==0.16.5",
+          "basedpyright>=1.39,<2"
+        ],
+        "release": [
+          "build>=1.2,<2",
+          "twine>=6,<7",
+          "packaging>=24,<27"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-plugins-compression",
+      "repository": "LiuXin-alpha-plugins-compression",
+      "project": ".",
+      "extras": [
+        "7z",
+        "all",
+        "iso",
+        "rar",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_alpha_plugins_compression"
+      ],
+      "suites": [
+        "liuxin-alpha-plugins-compression"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {
+        "iso": [
+          "pycdlib>=1.23,<2"
+        ],
+        "rar": [
+          "rarfile>=4.5,<5",
+          "cryptography>=46"
+        ],
+        "7z": [
+          "py7zr>=1.1.4,<2"
+        ],
+        "all": [
+          "pycdlib>=1.23,<2",
+          "rarfile>=4.5,<5",
+          "cryptography>=46",
+          "py7zr>=1.1.4,<2"
+        ],
+        "test": [
+          "pytest>=8",
+          "pycdlib>=1.23,<2",
+          "hypothesis>=6.150,<7",
+          "rarfile>=4.5,<5",
+          "cryptography>=46",
+          "py7zr>=1.1.4,<2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-rust",
+      "repository": "LiuXin-alpha-rust",
+      "project": ".",
+      "extras": [
+        "host",
+        "test"
+      ],
+      "requires_python": ">=3.14,<3.15",
+      "entry_points": {
+        "liuxin.database_providers": {
+          "rust": "liuxin_alpha_rust.provider_plugin:open_database"
+        }
+      },
+      "excluded_extras": [
+        "benchmark"
+      ],
+      "environment": "host",
+      "imports": [
+        "liuxin_alpha_rust"
+      ],
+      "suites": [
+        "liuxin-alpha-rust",
+        "rust-native-source"
+      ],
+      "dependencies": [],
+      "optional_dependencies": {
+        "host": [
+          "liuxin-alpha"
+        ],
+        "test": [
+          "pytest>=8",
+          "ruff>=0.14"
+        ],
+        "benchmark": [
+          "psutil>=6"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-torrent",
+      "repository": "LiuXin-alpha-torrent",
+      "project": ".",
+      "extras": [
+        "sets",
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin_alpha.cli_contributions": {
+          "torrent": "liuxin_alpha_torrent.cli_contribution:contribution"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_alpha_torrent"
+      ],
+      "suites": [
+        "liuxin-alpha-torrent"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {
+        "sets": [
+          "PyNaCl>=1.6.2,<2"
+        ],
+        "test": [
+          "pytest>=8",
+          "ruff>=0.14",
+          "mypy>=1.18",
+          "PyNaCl>=1.6.2,<2"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-alpha-torrent-worker",
+      "repository": "LiuXin-alpha-torrent",
+      "project": "worker",
+      "extras": [],
+      "requires_python": ">=3.12,<3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "worker",
+      "imports": [
+        "liuxin_torrent_worker"
+      ],
+      "suites": [
+        "liuxin-alpha-torrent"
+      ],
+      "dependencies": [
+        "libtorrent>=2.1.3,<2.2"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-api-example",
+      "repository": "LiuXin-alpha-plugins",
+      "project": "examples/contracts",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "api_example": "liuxin_api_example:PROVIDER"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_api_example"
+      ],
+      "suites": [
+        "liuxin-alpha-plugins"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-cli-context-example",
+      "repository": "LiuXin-alpha",
+      "project": "examples/plugins/cli-context",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.extensions": {
+          "commands": "liuxin_context_example:extensions.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_context_example"
+      ],
+      "suites": [
+        "liuxin-alpha"
+      ],
+      "dependencies": [
+        "liuxin-alpha-plugins>=0.2.0,<0.3"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-provider-calibre",
+      "repository": "LiuXin-alpha-providers",
+      "project": "calibre",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "calibre": "liuxin_provider_calibre.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "calibre": "liuxin_provider_calibre:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_calibre"
+      ],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-provider-google-books",
+      "repository": "LiuXin-alpha-providers",
+      "project": "google_books",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "google-books": "liuxin_provider_google_books.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "google-books": "liuxin_provider_google_books:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_google_books"
+      ],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-provider-gutenberg",
+      "repository": "LiuXin-alpha-providers",
+      "project": "gutenberg",
+      "extras": [
+        "test"
+      ],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "gutenberg": "liuxin_provider_gutenberg.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "gutenberg": "liuxin_provider_gutenberg:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_gutenberg"
+      ],
+      "suites": [
+        "liuxin-provider-gutenberg"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {
+        "test": [
+          "pytest>=7.4"
+        ]
+      }
+    },
+    {
+      "name": "liuxin-provider-internet-archive",
+      "repository": "LiuXin-alpha-providers",
+      "project": "internet_archive",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "internet-archive": "liuxin_provider_internet_archive.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "internet-archive": "liuxin_provider_internet_archive:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_internet_archive"
+      ],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-provider-openlibrary",
+      "repository": "LiuXin-alpha-providers",
+      "project": "openlibrary",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "openlibrary": "liuxin_provider_openlibrary.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "openlibrary": "liuxin_provider_openlibrary:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_openlibrary"
+      ],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-provider-wikidata",
+      "repository": "LiuXin-alpha-providers",
+      "project": "wikidata",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {
+        "liuxin.providers": {
+          "wikidata": "liuxin_provider_wikidata.plugin:plugin"
+        },
+        "liuxin.provider_descriptors": {
+          "wikidata": "liuxin_provider_wikidata:descriptor.json"
+        }
+      },
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [
+        "liuxin_provider_wikidata"
+      ],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0"
+      ],
+      "optional_dependencies": {}
+    },
+    {
+      "name": "liuxin-providers-standard",
+      "repository": "LiuXin-alpha-providers",
+      "project": "standard",
+      "extras": [],
+      "requires_python": ">=3.14",
+      "entry_points": {},
+      "excluded_extras": [],
+      "environment": "host",
+      "imports": [],
+      "suites": [
+        "providers-shared"
+      ],
+      "dependencies": [
+        "liuxin-alpha>=0.0.0",
+        "liuxin-provider-gutenberg==0.1.0",
+        "liuxin-provider-openlibrary==0.1.0",
+        "liuxin-provider-google-books==0.1.0",
+        "liuxin-provider-internet-archive==0.1.0",
+        "liuxin-provider-wikidata==0.1.0",
+        "liuxin-provider-calibre==0.1.0"
+      ],
+      "optional_dependencies": {}
+    }
+  ],
+  "suites": [
+    {
+      "id": "liuxin-alpha",
+      "package": "liuxin-alpha",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [
+        "--ignore=tests/scripts"
+      ],
+      "excluded_tests": {
+        "tests/storage/test_live_backend_contracts.py::test_live_http_read_contract": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/storage/test_live_backend_contracts.py::test_live_ftp_read_contract": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/storage/test_live_backend_contracts.py::test_live_rclone_read_contract": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/storage/test_live_backend_contracts.py::test_live_s3_read_contract": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_openlibrary_download_cover": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_google_identify_and_cover": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_google_images_search_and_download": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_library_of_congress_identify": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_internet_archive_identify": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_internet_archive_cover_by_identifier": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_wikidata_identify_direct_qid": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_big_book_search_query": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_douban_identify_by_isbn": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_amazon_identify_by_asin": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_overdrive_identify_and_cover": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_ozon_identify_and_cover": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/metadata/web_sources/test_web_sources_live_backends.py::test_live_xisbn_best_effort_probe": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in.",
+        "tests/providers/test_live_services.py::test_live_service": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in."
+      },
+      "source": null,
+      "kind": "runtime",
+      "timeout": 14400
+    },
+    {
+      "id": "liuxin-alpha-calibre-access-aide",
+      "package": "liuxin-alpha-calibre-access-aide",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/access-aide-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-adlibris",
+      "package": "liuxin-alpha-calibre-adlibris",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/adlibris-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-annotations",
+      "package": "liuxin-alpha-calibre-annotations",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/annotations-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-anobii-fetcher",
+      "package": "liuxin-alpha-calibre-anobii-fetcher",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/anobii-fetcher-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-antikvarium",
+      "package": "liuxin-alpha-calibre-antikvarium",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/antikvarium-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-apnx-generator",
+      "package": "liuxin-alpha-calibre-apnx-generator",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/apnx-generator-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-apple-books-covers",
+      "package": "liuxin-alpha-calibre-apple-books-covers",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/apple-books-covers-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-audio-m3u",
+      "package": "liuxin-alpha-calibre-audio-m3u",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/audio-m3u-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-audiobook-duration",
+      "package": "liuxin-alpha-calibre-audiobook-duration",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/audiobook-duration-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-author-book-count",
+      "package": "liuxin-alpha-calibre-author-book-count",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/author-book-count-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-author-book-count-hierarchy",
+      "package": "liuxin-alpha-calibre-author-book-count-hierarchy",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/author-book-count-hierarchy-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-babelio-db",
+      "package": "liuxin-alpha-calibre-babelio-db",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/babelio-db-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-baen",
+      "package": "liuxin-alpha-calibre-baen",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/baen-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-barnes-noble",
+      "package": "liuxin-alpha-calibre-barnes-noble",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/barnes-noble-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-beam-ebooks",
+      "package": "liuxin-alpha-calibre-beam-ebooks",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/beam-ebooks-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-bertrand",
+      "package": "liuxin-alpha-calibre-bertrand",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/bertrand-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-biblionet-gr",
+      "package": "liuxin-alpha-calibre-biblionet-gr",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/biblionet-gr-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-biblionetka",
+      "package": "liuxin-alpha-calibre-biblionetka",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/biblionetka-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-bokon",
+      "package": "liuxin-alpha-calibre-bokon",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/bokon-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-bokus",
+      "package": "liuxin-alpha-calibre-bokus",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/bokus-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-bol-nl",
+      "package": "liuxin-alpha-calibre-bol-nl",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/bol-nl-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-buecher-de",
+      "package": "liuxin-alpha-calibre-buecher-de",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/buecher-de-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-bulk-img-resizer",
+      "package": "liuxin-alpha-calibre-bulk-img-resizer",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/bulk-img-resizer-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-catawiki",
+      "package": "liuxin-alpha-calibre-catawiki",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/catawiki-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-chinese-conversion",
+      "package": "liuxin-alpha-calibre-chinese-conversion",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/chinese-conversion-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-chinese-text-conversion",
+      "package": "liuxin-alpha-calibre-chinese-text-conversion",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/chinese-text-conversion-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-clean-comments",
+      "package": "liuxin-alpha-calibre-clean-comments",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/clean-comments-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-clean-metadata",
+      "package": "liuxin-alpha-calibre-clean-metadata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/clean-metadata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-comments-cleaner",
+      "package": "liuxin-alpha-calibre-comments-cleaner",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/comments-cleaner-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-count-pages",
+      "package": "liuxin-alpha-calibre-count-pages",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/count-pages-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-csv-update-metadata",
+      "package": "liuxin-alpha-calibre-csv-update-metadata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/csv-update-metadata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-databazeknih",
+      "package": "liuxin-alpha-calibre-databazeknih",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/databazeknih-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-delfi",
+      "package": "liuxin-alpha-calibre-delfi",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/delfi-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-diaps-toolbag",
+      "package": "liuxin-alpha-calibre-diaps-toolbag",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/diaps-toolbag-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-dnb-de",
+      "package": "liuxin-alpha-calibre-dnb-de",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/dnb-de-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-douban-books",
+      "package": "liuxin-alpha-calibre-douban-books",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/douban-books-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-embed-comic-metadata",
+      "package": "liuxin-alpha-calibre-embed-comic-metadata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/embed-comic-metadata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-english-noun-frequency",
+      "package": "liuxin-alpha-calibre-english-noun-frequency",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/english-noun-frequency-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epub-extended-metadata",
+      "package": "liuxin-alpha-calibre-epub-extended-metadata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epub-extended-metadata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epub-merge",
+      "package": "liuxin-alpha-calibre-epub-merge",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epub-merge-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epub-split",
+      "package": "liuxin-alpha-calibre-epub-split",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epub-split-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epub-support",
+      "package": "liuxin-alpha-calibre-epub-support",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-calibre-epubcheck",
+      "package": "liuxin-alpha-calibre-epubcheck",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epubcheck-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epubsana",
+      "package": "liuxin-alpha-calibre-epubsana",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epubsana-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epubveri",
+      "package": "liuxin-alpha-calibre-epubveri",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epubveri-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-epubveri-library",
+      "package": "liuxin-alpha-calibre-epubveri-library",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/epubveri-library-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-evrit",
+      "package": "liuxin-alpha-calibre-evrit",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/evrit-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-ex-libris",
+      "package": "liuxin-alpha-calibre-ex-libris",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/ex-libris-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-extract-isbn",
+      "package": "liuxin-alpha-calibre-extract-isbn",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/extract-isbn-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-extract-ris-citations",
+      "package": "liuxin-alpha-calibre-extract-ris-citations",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/extract-ris-citations-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-fantastic-fiction",
+      "package": "liuxin-alpha-calibre-fantastic-fiction",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/fantastic-fiction-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-fantastic-fiction-adults",
+      "package": "liuxin-alpha-calibre-fantastic-fiction-adults",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/fantastic-fiction-adults-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-fictiondb",
+      "package": "liuxin-alpha-calibre-fictiondb",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/fictiondb-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-find-duplicates",
+      "package": "liuxin-alpha-calibre-find-duplicates",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/find-duplicates-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-generate-cover",
+      "package": "liuxin-alpha-calibre-generate-cover",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/generate-cover-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-goldendict-bridge",
+      "package": "liuxin-alpha-calibre-goldendict-bridge",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/goldendict-bridge-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-goodreads",
+      "package": "liuxin-alpha-calibre-goodreads",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/goodreads-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-highlights-to-obsidian",
+      "package": "liuxin-alpha-calibre-highlights-to-obsidian",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/highlights-to-obsidian-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-hyphenate-this",
+      "package": "liuxin-alpha-calibre-hyphenate-this",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/hyphenate-this-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-inmondadori",
+      "package": "liuxin-alpha-calibre-inmondadori",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/inmondadori-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-isfdb3",
+      "package": "liuxin-alpha-calibre-isfdb3",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/isfdb3-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kepub-input",
+      "package": "liuxin-alpha-calibre-kepub-input",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kepub-input-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kepub-output",
+      "package": "liuxin-alpha-calibre-kepub-output",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kepub-output-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kepub-reader",
+      "package": "liuxin-alpha-calibre-kepub-reader",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kepub-reader-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kepub-writer",
+      "package": "liuxin-alpha-calibre-kepub-writer",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kepub-writer-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kepubverto",
+      "package": "liuxin-alpha-calibre-kepubverto",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kepubverto-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kindle-popup-footnotes",
+      "package": "liuxin-alpha-calibre-kindle-popup-footnotes",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kindle-popup-footnotes-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-kindle-reading-dashboard",
+      "package": "liuxin-alpha-calibre-kindle-reading-dashboard",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/kindle-reading-dashboard-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-koreader-sync",
+      "package": "liuxin-alpha-calibre-koreader-sync",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/koreader-sync-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-language-cleaner",
+      "package": "liuxin-alpha-calibre-language-cleaner",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/language-cleaner-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-language-tool",
+      "package": "liuxin-alpha-calibre-language-tool",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/language-tool-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-legie",
+      "package": "liuxin-alpha-calibre-legie",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/legie-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-library-codes-sru",
+      "package": "liuxin-alpha-calibre-library-codes-sru",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/library-codes-sru-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-library-gems",
+      "package": "liuxin-alpha-calibre-library-gems",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/library-gems-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-library-support",
+      "package": "liuxin-alpha-calibre-library-support",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-calibre-librarything-match",
+      "package": "liuxin-alpha-calibre-librarything-match",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/librarything-match-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-lubimyczytac",
+      "package": "liuxin-alpha-calibre-lubimyczytac",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/lubimyczytac-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-markdown",
+      "package": "liuxin-alpha-calibre-markdown",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/markdown-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-markdown-output",
+      "package": "liuxin-alpha-calibre-markdown-output",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/markdown-output-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-martinus",
+      "package": "liuxin-alpha-calibre-martinus",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/martinus-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-mass-search-replace",
+      "package": "liuxin-alpha-calibre-mass-search-replace",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/mass-search-replace-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-metadata-support",
+      "package": "liuxin-alpha-calibre-metadata-support",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-calibre-modify-epub",
+      "package": "liuxin-alpha-calibre-modify-epub",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/modify-epub-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-moly-hu",
+      "package": "liuxin-alpha-calibre-moly-hu",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/moly-hu-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-moon-reader-annotations",
+      "package": "liuxin-alpha-calibre-moon-reader-annotations",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/moon-reader-annotations-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-mp3-audiobook-metadata",
+      "package": "liuxin-alpha-calibre-mp3-audiobook-metadata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/mp3-audiobook-metadata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-nasa-sti",
+      "package": "liuxin-alpha-calibre-nasa-sti",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/nasa-sti-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-noosfere-db",
+      "package": "liuxin-alpha-calibre-noosfere-db",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/noosfere-db-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-ocrthispdf",
+      "package": "liuxin-alpha-calibre-ocrthispdf",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/ocrthispdf-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-opf-helper",
+      "package": "liuxin-alpha-calibre-opf-helper",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/opf-helper-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-opml-importer",
+      "package": "liuxin-alpha-calibre-opml-importer",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/opml-importer-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-otters-toolbag",
+      "package": "liuxin-alpha-calibre-otters-toolbag",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/otters-toolbag-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-perrypedia",
+      "package": "liuxin-alpha-calibre-perrypedia",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/perrypedia-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-pitaval",
+      "package": "liuxin-alpha-calibre-pitaval",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/pitaval-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-prettify-cover",
+      "package": "liuxin-alpha-calibre-prettify-cover",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/prettify-cover-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-public-gr",
+      "package": "liuxin-alpha-calibre-public-gr",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/public-gr-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-qr-tracker-filidel",
+      "package": "liuxin-alpha-calibre-qr-tracker-filidel",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/qr-tracker-filidel-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-quality-check",
+      "package": "liuxin-alpha-calibre-quality-check",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/quality-check-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-reformat-epub",
+      "package": "liuxin-alpha-calibre-reformat-epub",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/reformat-epub-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-resize-cover",
+      "package": "liuxin-alpha-calibre-resize-cover",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/resize-cover-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-scramble-ebook",
+      "package": "liuxin-alpha-calibre-scramble-ebook",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/scramble-ebook-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-sergius-kobo-annotations",
+      "package": "liuxin-alpha-calibre-sergius-kobo-annotations",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/sergius-kobo-annotations-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-sf-leihbuch",
+      "package": "liuxin-alpha-calibre-sf-leihbuch",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/sf-leihbuch-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-skoob-books",
+      "package": "liuxin-alpha-calibre-skoob-books",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/skoob-books-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-smashwords",
+      "package": "liuxin-alpha-calibre-smashwords",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/smashwords-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-standard-ebooks",
+      "package": "liuxin-alpha-calibre-standard-ebooks",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/standard-ebooks-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-text-diff",
+      "package": "liuxin-alpha-calibre-text-diff",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/text-diff-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-wikidata",
+      "package": "liuxin-alpha-calibre-wikidata",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/wikidata-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-calibre-wolnelektury",
+      "package": "liuxin-alpha-calibre-wolnelektury",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime",
+      "required_files": [
+        "dist/wolnelektury-liuxin.zip"
+      ]
+    },
+    {
+      "id": "liuxin-alpha-plugins",
+      "package": "liuxin-alpha-plugins",
+      "environment": "sdk",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-plugins-compression",
+      "package": "liuxin-alpha-plugins-compression",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-rust",
+      "package": "liuxin-alpha-rust",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-alpha-torrent",
+      "package": "liuxin-alpha-torrent",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "liuxin-provider-gutenberg",
+      "package": "liuxin-provider-gutenberg",
+      "environment": "host",
+      "paths": [
+        "tests"
+      ],
+      "args": [],
+      "excluded_tests": {
+        "tests/test_live.py::test_live_metadata_and_file": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in."
+      },
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "providers-shared",
+      "package": "liuxin-providers-standard",
+      "environment": "host",
+      "paths": [
+        "tests/providers"
+      ],
+      "args": [],
+      "excluded_tests": {
+        "tests/providers/test_live_services.py::test_live_service": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in."
+      },
+      "source": null,
+      "kind": "runtime"
+    },
+    {
+      "id": "host-source-checks",
+      "kind": "source",
+      "package": "liuxin-alpha",
+      "environment": "host",
+      "paths": [
+        "tests/scripts"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null
+    },
+    {
+      "id": "rust-native-source",
+      "kind": "source",
+      "package": "liuxin-alpha-rust",
+      "environment": "host",
+      "paths": [
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "args": [],
+      "excluded_tests": {},
+      "source": null,
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ]
+    }
+  ]
+}
