@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["scripts/ecosystem/tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+required-version = "==0.16.5"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "index": "testpypi",
+  "manifest_sha256": "e16a00aeb4628afd6d296723a45c2fb735742ba507f01e525b5ff319e843a7bb",
+  "packages": {
+    "liuxin-alpha": {
+      "version": "0.0.0",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-access-aide": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-adlibris": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-annotations": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-anobii-fetcher": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-antikvarium": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-apnx-generator": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-apple-books-covers": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-audio-m3u": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-audiobook-duration": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-author-book-count": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-author-book-count-hierarchy": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-babelio-db": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-baen": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-barnes-noble": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-beam-ebooks": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-bertrand": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-biblionet-gr": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-biblionetka": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-bokon": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-bokus": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-bol-nl": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-buecher-de": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-bulk-img-resizer": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-catawiki": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-chinese-conversion": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-chinese-text-conversion": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-clean-comments": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-clean-metadata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-comments-cleaner": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-count-pages": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-csv-update-metadata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-databazeknih": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-delfi": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-diaps-toolbag": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-dnb-de": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-douban-books": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-embed-comic-metadata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-english-noun-frequency": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epub-extended-metadata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epub-merge": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epub-split": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epub-support": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epubcheck": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epubsana": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epubveri": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-epubveri-library": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-evrit": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-ex-libris": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-extract-isbn": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-extract-ris-citations": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-fantastic-fiction": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-fantastic-fiction-adults": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-fictiondb": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-find-duplicates": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-generate-cover": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-goldendict-bridge": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-goodreads": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-highlights-to-obsidian": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-hyphenate-this": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-inmondadori": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-isfdb3": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kepub-input": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kepub-output": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kepub-reader": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kepub-writer": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kepubverto": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kindle-popup-footnotes": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-kindle-reading-dashboard": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-koreader-sync": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-language-cleaner": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-language-tool": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-legie": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-library-codes-sru": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-library-gems": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-library-support": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-librarything-match": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-lubimyczytac": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-markdown": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-markdown-output": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-martinus": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-mass-search-replace": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-metadata-support": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-modify-epub": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-moly-hu": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-moon-reader-annotations": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-mp3-audiobook-metadata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-nasa-sti": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-noosfere-db": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-ocrthispdf": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-opf-helper": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-opml-importer": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-otters-toolbag": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-perrypedia": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-pitaval": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-prettify-cover": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-public-gr": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-qr-tracker-filidel": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-quality-check": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-reformat-epub": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-resize-cover": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-scramble-ebook": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-sergius-kobo-annotations": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-sf-leihbuch": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-skoob-books": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-smashwords": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-standard-ebooks": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-text-diff": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-wikidata": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-calibre-wolnelektury": {
+      "version": "0.1.0a1",
+      "artifacts": []
+    },
+    "liuxin-alpha-plugins": {
+      "version": "0.2.0",
+      "artifacts": []
+    },
+    "liuxin-alpha-plugins-compression": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-alpha-rust": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-alpha-torrent": {
+      "version": "0.4.0",
+      "artifacts": []
+    },
+    "liuxin-alpha-torrent-worker": {
+      "version": "0.4.0",
+      "artifacts": []
+    },
+    "liuxin-api-example": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-cli-context-example": {
+      "version": "1.0.0",
+      "artifacts": []
+    },
+    "liuxin-provider-calibre": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-provider-google-books": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-provider-gutenberg": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-provider-internet-archive": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-provider-openlibrary": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-provider-wikidata": {
+      "version": "0.1.0",
+      "artifacts": []
+    },
+    "liuxin-providers-standard": {
+      "version": "0.1.0",
+      "artifacts": []
+    }
+  },
+  "dependencies": {},
+  "readiness_note": "Candidate version inventory only. No green release baseline has been established. Resolve published candidates and retain their hashes before promotion.",
+  "build_dependencies": {}
+}
