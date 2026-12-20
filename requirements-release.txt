@@ -1,0 +1,7 @@
+# Tools used to construct and inspect candidate archives. Runtime locks remain separate.
+build==1.6.1
+setuptools==84.2.1
+wheel==0.48.0
+maturin==1.16.0
+packaging==26.4
+twine==7.0.0

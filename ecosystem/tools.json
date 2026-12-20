@@ -1,0 +1,53 @@
+{
+  "platform": "linux-x86_64",
+  "tools": [
+    {
+      "name": "epubcheck",
+      "url": "https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip",
+      "archive_sha256": "33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c",
+      "sha256": "2146665a124998dc6c908010ffe0d09dc4f4c8014f2c8fd6a1aa11f64c40ac93",
+      "environment_variable": "LIUXIN_TEST_EPUBCHECK_JAR",
+      "path": "epubcheck-5.4.0/epubcheck.jar"
+    },
+    {
+      "name": "epubsana",
+      "url": "https://github.com/veripublica/epubsana/releases/download/v0.50.0/epubsana-x86_64-unknown-linux-gnu.tar.gz",
+      "archive_sha256": "c0618217aa15a63d5f2106edabd759280242d62c1e71c3222f8567b4dbfedf0e",
+      "sha256": "71eafa39201d1fb80e607a6e22bb7ebc2cf4f4c4235165f72147ac7b750a81f4",
+      "environment_variable": "LIUXIN_TEST_EPUBSANA",
+      "path": "epubsana-x86_64-unknown-linux-gnu/epubsana"
+    },
+    {
+      "name": "epubveri",
+      "url": "https://github.com/veripublica/epubveri/releases/download/v0.56.0/epubveri-x86_64-unknown-linux-gnu.tar.gz",
+      "archive_sha256": "9c18349a01ac62201e6d8243dca8a09608dfbf12bd95a7199d64bb91b89646b2",
+      "sha256": "5dc002ec7217e4a71685ec4980a08e858f5ee828d498e0907b8da438d10f49bd",
+      "environment_variable": "LIUXIN_TEST_EPUBVERI",
+      "path": "epubveri-x86_64-unknown-linux-gnu/epubveri"
+    },
+    {
+      "name": "java",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+      "archive_sha256": "18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0",
+      "sha256": "53b004005f9193f2027dfc244a575a8c4a42cf947248b7870ea96d91f330d2d1",
+      "environment_variable": "LIUXIN_TEST_JAVA",
+      "path": "jdk-21.0.13.1+2-jre/bin/java"
+    },
+    {
+      "name": "kepubverto",
+      "url": "https://github.com/veripublica/kepubverto/releases/download/v0.5.3/kepubverto-x86_64-unknown-linux-gnu.tar.gz",
+      "archive_sha256": "374a947e190028361b5077e860d0109977d1af0035c69061c0b14e2e401892e8",
+      "sha256": "a9f5977d7f7290f57227f9feb5d22bea60637ed562792eee093c66f27a5c0e27",
+      "environment_variable": "LIUXIN_TEST_KEPUBVERTO",
+      "path": "kepubverto-x86_64-unknown-linux-gnu/kepubverto"
+    },
+    {
+      "name": "language-tool",
+      "url": "https://languagetool.org/download/LanguageTool-6.6.zip",
+      "archive_sha256": "53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631",
+      "sha256": "7e652a409245a7c9ffce517c891cb6cc27eee00abbb32a3427995abd6f9096ac",
+      "environment_variable": "LIUXIN_TEST_LT_JAR",
+      "path": "LanguageTool-6.6/languagetool-commandline.jar"
+    }
+  ]
+}

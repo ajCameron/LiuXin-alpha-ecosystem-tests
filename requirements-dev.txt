@@ -3,4 +3,5 @@ pytest>=8,<10
 PyYAML>=6,<7
 setuptools>=77
 wheel
+build>=1.2,<2
 ruff==0.16.5

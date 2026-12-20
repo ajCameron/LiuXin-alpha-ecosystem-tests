@@ -32,7 +32,8 @@
       "patterns": [
         "pyproject.toml",
         "worker/pyproject.toml"
-      ]
+      ],
+      "publication": "private"
     },
     "LiuXin-alpha-calibre-plugin-ports": {
       "patterns": [
@@ -141,6 +142,7 @@
           "pytest>=7.4",
           "pytest-json-report>=1.5",
           "pytest-xdist>=3.5",
+          "hypothesis>=6,<7",
           "PyYAML>=6,<7",
           "markdown-it-py>=3,<5",
           "py7zr>=1.1.3,<2",
@@ -4351,7 +4353,21 @@
       },
       "source": null,
       "kind": "runtime",
-      "timeout": 14400
+      "timeout": 14400,
+      "required_files": [
+        "source-provenance.json",
+        "LiuXin_alpha_data/md_test_books",
+        "LiuXin_alpha_data/calibre_libraries",
+        "src/LiuXin_alpha/utils/decompression/rarfile/test/files/unicode.rar",
+        "src/LiuXin_alpha/utils/decompression/rarfile/test/files/seektest.rar",
+        "src/LiuXin_alpha/file_formats/oeb/polish/tests/main.py",
+        "tests/support/runtime_imports.py"
+      ],
+      "fixture_environment": {
+        "LIUXIN_ALPHA_DATA_DIR": "LiuXin_alpha_data",
+        "LIUXIN_DATA_DIR": "LiuXin_alpha_data",
+        "LIUXIN_TEST_BOOKS_DIR": "LiuXin_alpha_data/md_test_books"
+      }
     },
     {
       "id": "liuxin-alpha-calibre-access-aide",
@@ -5203,7 +5219,10 @@
       "kind": "runtime",
       "required_files": [
         "dist/goodreads-liuxin.zip"
-      ]
+      ],
+      "fixture_environment": {
+        "GOODREADS_LOADER_ZIP": "dist/goodreads-liuxin.zip"
+      }
     },
     {
       "id": "liuxin-alpha-calibre-highlights-to-obsidian",
@@ -5308,7 +5327,10 @@
       "kind": "runtime",
       "required_files": [
         "dist/kepub-reader-liuxin.zip"
-      ]
+      ],
+      "fixture_environment": {
+        "KEPUB_READER_LOADER_ZIP": "dist/kepub-reader-liuxin.zip"
+      }
     },
     {
       "id": "liuxin-alpha-calibre-kepub-writer",
@@ -5323,7 +5345,10 @@
       "kind": "runtime",
       "required_files": [
         "dist/kepub-writer-liuxin.zip"
-      ]
+      ],
+      "fixture_environment": {
+        "KEPUB_WRITER_LOADER_ZIP": "dist/kepub-writer-liuxin.zip"
+      }
     },
     {
       "id": "liuxin-alpha-calibre-kepubverto",
@@ -5530,7 +5555,10 @@
       "kind": "runtime",
       "required_files": [
         "dist/markdown-output-liuxin.zip"
-      ]
+      ],
+      "fixture_environment": {
+        "MARKDOWN_OUTPUT_LOADER_ZIP": "dist/markdown-output-liuxin.zip"
+      }
     },
     {
       "id": "liuxin-alpha-calibre-martinus",
@@ -5999,7 +6027,13 @@
         "tests"
       ],
       "args": [],
-      "excluded_tests": {},
+      "excluded_tests": {
+        "tests/test_extraction_races.py::test_windows_parent_rename_denied": "Requires native Windows/NTFS handles; exercised by the owning Windows CI lane, outside the Linux x86_64 baseline.",
+        "tests/test_extraction_races.py::test_windows_junction_rejected": "Requires native Windows/NTFS handles; exercised by the owning Windows CI lane, outside the Linux x86_64 baseline.",
+        "tests/test_extraction_races.py::test_windows_publication_copy_failure_deletes_only_owned_child": "Requires native Windows/NTFS handles; exercised by the owning Windows CI lane, outside the Linux x86_64 baseline.",
+        "tests/test_extraction_races.py::test_windows_parent_cannot_be_opened_for_reparse_mutation": "Requires native Windows/NTFS handles; exercised by the owning Windows CI lane, outside the Linux x86_64 baseline.",
+        "tests/test_extraction_races.py::test_windows_descriptor_conversion_failure_removes_owned_child": "Requires native Windows/NTFS handles; exercised by the owning Windows CI lane, outside the Linux x86_64 baseline."
+      },
       "source": null,
       "kind": "runtime"
     },
@@ -6010,10 +6044,16 @@
       "paths": [
         "tests"
       ],
-      "args": [],
+      "args": [
+        "--installed-host"
+      ],
       "excluded_tests": {},
       "source": null,
-      "kind": "runtime"
+      "kind": "runtime",
+      "required_files": [
+        "_liuxin_rust_test_support/cache_harness.py",
+        "_liuxin_rust_test_support/provenance.json"
+      ]
     },
     {
       "id": "liuxin-alpha-torrent",
@@ -6039,7 +6079,10 @@
         "tests/test_live.py::test_live_metadata_and_file": "Live external service/credentials: outside the controlled-service gate; run separately with explicit opt-in."
       },
       "source": null,
-      "kind": "runtime"
+      "kind": "runtime",
+      "required_files": [
+        "build_zip.py"
+      ]
     },
     {
       "id": "providers-shared",
@@ -6065,7 +6108,18 @@
       ],
       "args": [],
       "excluded_tests": {},
-      "source": null
+      "source": null,
+      "required_files": [
+        "source-provenance.json",
+        "LiuXin_alpha_data/md_test_books",
+        "LiuXin_alpha_data/calibre_libraries",
+        "scripts/layer_direction_baseline.json"
+      ],
+      "fixture_environment": {
+        "LIUXIN_ALPHA_DATA_DIR": "LiuXin_alpha_data",
+        "LIUXIN_DATA_DIR": "LiuXin_alpha_data",
+        "LIUXIN_TEST_BOOKS_DIR": "LiuXin_alpha_data/md_test_books"
+      }
     },
     {
       "id": "rust-native-source",

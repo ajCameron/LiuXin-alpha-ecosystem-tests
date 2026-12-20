@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index": "testpypi",
-  "manifest_sha256": "e16a00aeb4628afd6d296723a45c2fb735742ba507f01e525b5ff319e843a7bb",
+  "manifest_sha256": "c0fd90a61c85834fe51523af978b5e41b006ca56652d698a778f090e0beb0f09",
   "packages": {
     "liuxin-alpha": {
       "version": "0.0.0",

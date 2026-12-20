@@ -24,7 +24,7 @@ from packaging.specifiers import SpecifierSet
 from packaging.utils import parse_sdist_filename, parse_wheel_filename
 from packaging.version import InvalidVersion, Version
 
-from .inventory import audit, canonical, validate
+from .inventory import audit, candidate_repositories, canonical, validate
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEXES = {"testpypi": "https://test.pypi.org", "pypi": "https://pypi.org"}
@@ -204,16 +204,25 @@ def clean_environment(work: Path) -> dict:
         key: value
         for key, value in os.environ.items()
         if not key.startswith(("PYTHON", "PIP_", "LIUXIN_"))
-        and key not in {"VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT"}
+        and key not in {"VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT", "SOURCE_DATE_EPOCH"}
     }
-    for name in ("LIUXIN_TEST_POSTGRES_URL", "LIUXIN_TEST_QBITTORRENT"):
+    for name in (
+        "LIUXIN_TEST_POSTGRES_URL",
+        "LIUXIN_TEST_QBITTORRENT",
+        "LIUXIN_UNRAR",
+        "LIUXIN_TEST_JAVA",
+        "LIUXIN_TEST_EPUBCHECK_JAR",
+        "LIUXIN_TEST_EPUBSANA",
+        "LIUXIN_TEST_EPUBVERI",
+        "LIUXIN_TEST_KEPUBVERTO",
+        "LIUXIN_TEST_LT_JAR",
+    ):
         if name in os.environ:
             env[name] = os.environ[name]
     env.update(
         {
             "PYTHONNOUSERSITE": "1",
             "PIP_CONFIG_FILE": os.devnull,
-            "SOURCE_DATE_EPOCH": "315532800",
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
             "LIUXIN_INSTALLED_ECOSYSTEM": "1",
         }
@@ -232,6 +241,7 @@ def clean_environment(work: Path) -> dict:
         "LIUXIN_CACHE_DIR",
         "LIUXIN_PREFS_DIR",
         "LIUXIN_SCRATCH_DIR",
+        "HYPOTHESIS_STORAGE_DIRECTORY",
     ):
         directory = work / "state" / key.lower()
         directory.mkdir(parents=True, exist_ok=True)
@@ -574,7 +584,7 @@ class Runner:
                 str(path),
             ],
             self.work,
-            self.env,
+            self.env | {"SOURCE_DATE_EPOCH": "315532800"},
             self.output / f"{name}-build-{item['name']}.log",
         )
         wheels = list(wheel_dir.glob("*.whl"))
@@ -772,6 +782,13 @@ class Runner:
         if "worker" in self.envs:
             suite_env["LIUXIN_TEST_NATIVE_PYTHON"] = self.envs["worker"]["executable"]
         suite_env["LIUXIN_PROVIDER_INSTALLED_PYTHON"] = self.envs["host"]["executable"]
+        suite_env["LIUXIN_PLUGIN_INSTALLED_PYTHON"] = self.envs["host"]["executable"]
+        if suite_env.get("LIUXIN_UNRAR"):
+            suite_env["PATH"] = (
+                str(Path(suite_env["LIUXIN_UNRAR"]).parent)
+                + os.pathsep
+                + suite_env["PATH"]
+            )
         for key, value in specification.get("fixture_environment", {}).items():
             suite_env[key] = str(source / value)
         if specification.get("command"):
@@ -1005,6 +1022,14 @@ def dispatch(args):
             errors.append("Every candidate requires an explicit version")
         lock["manifest_sha256"] = identity(manifest)
         lock["dependencies"] = {}
+    private = {p["repository"] for p in manifest["packages"]} - candidate_repositories(
+        manifest
+    )
+    if private:
+        errors.append(
+            "Private repositories prevent a complete public baseline: "
+            + ", ".join(sorted(private))
+        )
     if errors or args.preflight:
         args.output.mkdir(parents=True, exist_ok=False)
         write_json(

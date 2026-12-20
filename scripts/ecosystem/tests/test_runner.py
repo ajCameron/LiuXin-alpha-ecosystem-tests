@@ -111,10 +111,16 @@ def test_clean_environment_ignores_parent_checkout_and_credentials(
     monkeypatch.setenv("PIP_EXTRA_INDEX_URL", "https://unexpected.invalid")
     monkeypatch.setenv("LIUXIN_BASE_DIR", "/user/library")
     monkeypatch.setenv("LIUXIN_TEST_POSTGRES_URL", "postgresql://fixture")
+    monkeypatch.setenv("LIUXIN_UNRAR", "/reviewed-tools/unrar")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1")
+    monkeypatch.setenv("HYPOTHESIS_STORAGE_DIRECTORY", "/checkout/.hypothesis")
     clean = runner.clean_environment(tmp_path)
     assert "PYTHONPATH" not in clean and "PIP_EXTRA_INDEX_URL" not in clean
     assert Path(clean["LIUXIN_BASE_DIR"]).is_relative_to(tmp_path)
     assert clean["LIUXIN_TEST_POSTGRES_URL"] == "postgresql://fixture"
+    assert clean["LIUXIN_UNRAR"] == "/reviewed-tools/unrar"
+    assert "SOURCE_DATE_EPOCH" not in clean
+    assert Path(clean["HYPOTHESIS_STORAGE_DIRECTORY"]).is_relative_to(tmp_path)
     assert Path(clean["HOME"]).is_relative_to(tmp_path)
 
 
@@ -372,6 +378,33 @@ def test_invalid_manifest_still_produces_incomplete_report(tmp_path):
         json.loads((tmp_path / "results/report.json").read_text())["status"]
         == "incomplete"
     )
+
+
+@pytest.mark.parametrize(
+    "lane,resolve", [("pinned", False), ("pinned", True), ("latest", False)]
+)
+def test_private_inventory_stops_public_runner_before_execution(
+    tmp_path, monkeypatch, lane, resolve
+):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Private inventory reached public artifact resolution")
+
+    monkeypatch.setattr(runner, "Runner", forbidden)
+    args = types.SimpleNamespace(
+        manifest=runner.ROOT / "ecosystem/manifest.json",
+        lock=runner.ROOT / "ecosystem/baseline.json",
+        output=tmp_path / "result",
+        lane=lane,
+        index="testpypi",
+        check_inventory=None,
+        resolve_lock=resolve,
+        reindex=False,
+        preflight=False,
+    )
+    assert runner.dispatch(args) == 1
+    report = json.loads((args.output / "report.json").read_text())
+    assert report["status"] == "incomplete"
+    assert any("Private repositories" in item for item in report["blockers"])
 
 
 def test_source_dependency_build_is_recorded_and_changed_build_rejected(tmp_path):

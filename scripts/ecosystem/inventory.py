@@ -69,9 +69,23 @@ def audit(manifest: dict, root: Path) -> list[str]:
     return errors
 
 
+def candidate_repositories(manifest: dict) -> set[str]:
+    """Return repositories permitted in the public candidate preparation path."""
+    settings = manifest.get("repositories", {})
+    return {
+        package["repository"]
+        for package in manifest["packages"]
+        if settings.get(package["repository"], {}).get("publication", "public")
+        == "public"
+    }
+
+
 def validate(manifest: dict) -> None:
     if manifest.get("schema_version") != 1:
         raise ValueError("Unsupported ecosystem manifest schema")
+    for repository, settings in manifest.get("repositories", {}).items():
+        if settings.get("publication", "public") not in ("public", "private"):
+            raise ValueError(f"Invalid publication policy for {repository}")
     names = [row["name"] for row in manifest["packages"]]
     if len(set(names)) != len(names) or any(canonical(name) != name for name in names):
         raise ValueError("Distribution names must be unique and normalized")

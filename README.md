@@ -30,6 +30,11 @@ the package repositories.
 Read the [running and release-gate guide](docs/ecosystem-testing.md) for pinned
 and latest lanes, TestPyPI/PyPI selection, fixture admission, and reusable CI.
 
+To prepare the initial release set, follow the
+[candidate archive workflow](docs/candidate-admission.md). It builds wheels from
+retained sdists, checks packaged suite inputs, and prepares the exact admitted
+bytes for TestPyPI. Local admission is distinct from the published ecosystem gate.
+
 ## Repository layout
 
 - `scripts/ecosystem/`: isolation, artifact resolution, suite execution, installed

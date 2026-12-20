@@ -63,7 +63,16 @@ def test_reusable_call_rejects_mutable_or_incomplete_inputs(tmp_path, overrides)
 
 
 @pytest.mark.parametrize(
-    "changed,expected", [("ecosystem/manifest.json", "true"), ("README.md", "false")]
+    "changed,expected",
+    [
+        ("ecosystem/manifest.json", "true"),
+        ("scripts/build_ecosystem_candidates.py", "true"),
+        ("scripts/check_ecosystem_artifacts.py", "true"),
+        ("scripts/prepare_ecosystem_upload.py", "true"),
+        ("scripts/install_ecosystem_tools.py", "true"),
+        ("requirements-release.txt", "true"),
+        ("README.md", "false"),
+    ],
 )
 def test_own_pr_scopes_actual_diff(tmp_path, changed, expected):
     def git(*args):

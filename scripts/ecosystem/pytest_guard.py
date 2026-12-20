@@ -20,6 +20,7 @@ class Guard:
         self.origins = {}
         self.violations = []
         self.excluded = []
+        self.collected = []
 
     def check_origins(self):
         prefixes = tuple(self.settings["prefixes"])
@@ -50,6 +51,7 @@ class Guard:
             else:
                 remaining.append(item)
         items[:] = remaining
+        self.collected = [item.nodeid for item in remaining]
         stale = set(rules) - {row["nodeid"] for row in self.excluded}
         self.violations.extend(f"Stale exclusion: {nodeid}" for nodeid in sorted(stale))
         self.check_origins()
@@ -96,6 +98,7 @@ class Guard:
                 {
                     "exit_code": int(session.exitstatus),
                     "tests": self.results,
+                    "collected": self.collected,
                     "origins": self.origins,
                     "violations": self.violations,
                     "coverage_gaps": self.excluded,
