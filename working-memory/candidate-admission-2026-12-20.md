@@ -1,8 +1,9 @@
 # Candidate admission recovery — 2026-12-20
 
 Current checkpoint for the resumed work. The 2026-12-18 note is historical.
-Final frozen regression/source verification is running; update the results below
-before closing this checkpoint. No full host or public ecosystem pass is claimed.
+Implementation and validation are saved locally. All test jobs have finished and
+the temporary PostgreSQL fixture is stopped. No full host or public ecosystem pass
+is claimed.
 
 ## Decisions that remain in force
 
@@ -21,7 +22,7 @@ before closing this checkpoint. No full host or public ecosystem pass is claimed
 The original six source repositories use local branch
 `testpypi-candidate-admission-20261218`. Their exact commits are recorded in
 `ecosystem-results/admission-20261218/final-source-commits.json`.
-The latest host commit is `b643e7c2ba27b2eb614657d5faef6493d6929090`.
+The latest host commit is `319d6dcb586c20dd7693cd0947162759e0bb8f38`.
 The SDK, 109 ports, providers, compression and Rust freezes are unchanged from the
 previous checkpoint.
 
@@ -49,11 +50,11 @@ Durable evidence lives under `ecosystem-results/admission-20261218/` (Git-ignore
 Temporary task directory is `/tmp/liuxin-ecosystem-admission-20261218`.
 The actual candidate bytes are durable, not just their logs.
 
-- `build-resumed-final/`: 122 retained wheel/sdist pairs, with component build
-  records and exact source/fixture identities. Host input is `build-host-frozen-v5`.
-- `admission-resumed-final/report.json`: **122 admitted**,
+- `build-resumed-final-v3/`: 122 retained wheel/sdist pairs, with component build
+  records and exact source/fixture identities. Host input is `build-host-frozen-v7`.
+- `admission-resumed-final-v3/report.json`: **122 admitted**,
   `complete_inventory: false`. All 244 durable files were checked against their
-  recorded hashes. `upload-resumed-final/` is only a local preparation directory.
+  recorded hashes. `upload-resumed-final-v3/` is only a local preparation directory.
 - `preflight-resumed-final/report.json`: **incomplete**, 131 readiness blockers,
   including the private-repository boundary and intentionally empty locks.
 - `root-tests-resumed-final.log`: **69 passed**. Ruff check and format passed;
@@ -74,10 +75,31 @@ The actual candidate bytes are durable, not just their logs.
   Four failures then passed `host-development-focus`; the encoding suites passed
   61 checks in `host-encoding-source-retry.log`. These are development evidence,
   not substitutes for the final frozen verification.
-- Final verification is `archive-host-resumed-frozen-v2/` and its sibling log in
-  the task directory. The first directory without `-v2` was intentionally stopped
-  after an installation command used the wrong example version; it is not evidence
-  for the frozen wheel. The corrected install uses CLI example version 1.0.0.
+- `archive-host-resumed-frozen-v2/regressions`: **208 passed**, zero skips or
+  guard violations. Its source-check run found a production test-package leak;
+  that failure is preserved in the original report.
+- The corrected wheel passed `host-wheel-content-inspection.json`. It removes
+  seven test-only files and preserves every common production member byte:
+  `host-v5-v6-equivalence.json`. The polishing helpers load only from the sdist,
+  and their five installed-archive smoke cases pass without inner unittest skips.
+- `archive-host-resumed-frozen-v3/` rechecks the corrected final archive: legacy
+  **45 passed**, encoding **61 passed**, polishing **5 passed**, zero guard
+  violations. Its source check found one dynamic-fixture-import violation; the
+  final correction uses static imports and leaves the reviewed layer baseline
+  unchanged.
+- `archive-host-resumed-final-correction/`: **208 layer cases + 5 polishing cases
+  passed** on the final archive, zero guard violations. Every final host-wheel member
+  is identical to the prior corrected wheel (`host-v6-v7-equivalence.json`).
+- `source-validation-summary-resumed.json`: all **638 original source node IDs**
+  have passing cumulative evidence: 637 from the complete run, with the corrected
+  frozen layer module replacing the single failure. This is explicitly cumulative,
+  not a claim that one complete source invocation passed.
+- `resumed-validation-summary.json` and `latest.json` identify the current artifacts,
+  checks and remaining blockers. Production wheel inspection also passed.
+- `recovered-coverage.json` records historical recovery accounting: the scoped
+  frozen run passes 175 formerly failing cases and 33 formerly skipped cases.
+  One original failed case and 165 skips remain (154 unexpected, 11 expected
+  failures). This accounting is not a fresh complete-host run.
 
 ## Outstanding boundaries
 
@@ -86,17 +108,21 @@ reaches unsupported ZIP fixtures; investigating beyond them reaches DRM-handling
 code. Work on that path was stopped. No bypass was implemented, no test exclusion
 was added to the manifest, and the existing test is unchanged in the final source.
 
-The scoped final verification covers 208 other recovered regression cases, all
-45 legacy/cache cases, the encoding modules, and the complete host source checks.
-Its scope record explicitly retains the unresolved reader test and says
-`full_host_pass: false`. The original full-run skips also remain visible. Do not
-turn cumulative/scoped results into a complete host or published ecosystem pass.
+The scoped final verification retains the 208 recovered regression cases through
+the production-payload equivalence check and separately checks all legacy/cache,
+encoding, polishing and host source cases on the corrected archive. Its scope
+record explicitly retains the unresolved reader test and says
+`full_host_pass: false`. Do not turn cumulative/scoped results into a complete host
+or published ecosystem pass.
 
-The isolated PostgreSQL 16 fixture uses localhost port 55438 and the task's
-`postgres-data/` directory. Stop it after the final verification. Test tools and
-checksums are in `runtime-tools/provenance.json` and `poppler-tools/provenance.json`.
-Do not reinstall wheels while verification is running.
+The isolated PostgreSQL 16 fixture at localhost port 55438 is stopped. Its retained
+state is in the task's `postgres-data/` directory. No validation job remains active.
+Test tools/checksums are in `runtime-tools/provenance.json` and
+`poppler-tools/provenance.json`; the final host/CLI wheels remain installed in
+`integration-venv`.
 
-Finish collecting the active frozen results, retain their logs/JSON/JUnit,
-update this checkpoint, stop the local fixture server, and save the ecosystem
-repository changes on a local candidate branch. Publication remains deferred.
+The ecosystem implementation is committed locally on
+`testpypi-candidate-admission-20261218` (implementation commit `44d5c06`, followed by
+this finalized recovery note). Preserve the outstanding coverage and publication
+boundaries above. Do not trigger a public complete-baseline run under the current
+privacy decision.
