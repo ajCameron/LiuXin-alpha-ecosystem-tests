@@ -1,7 +1,9 @@
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["scripts/ecosystem/tests"]
-addopts = "-ra"
+addopts = "-p liuxin_testing.pytest_plugin -ra"
+tmp_path_retention_policy = "none"
+tmp_path_retention_count = 0
 
 [tool.ruff]
 target-version = "py314"

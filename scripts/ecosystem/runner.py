@@ -10,7 +10,6 @@ import shutil
 import signal
 import subprocess
 import tarfile
-import tempfile
 import time
 import tomllib
 import urllib.error
@@ -20,6 +19,7 @@ from email.parser import BytesParser
 from pathlib import Path
 from zipfile import ZipFile
 
+from liuxin_testing import Run, run_process
 from packaging.specifiers import SpecifierSet
 from packaging.utils import parse_sdist_filename, parse_wheel_filename
 from packaging.version import InvalidVersion, Version
@@ -242,10 +242,21 @@ def clean_environment(work: Path) -> dict:
         "LIUXIN_PREFS_DIR",
         "LIUXIN_SCRATCH_DIR",
         "HYPOTHESIS_STORAGE_DIRECTORY",
+        "TMPDIR",
+        "TMP",
+        "TEMP",
     ):
         directory = work / "state" / key.lower()
         directory.mkdir(parents=True, exist_ok=True)
         env[key] = str(directory)
+    for name in (
+        "LIUXIN_TEST_ROOT",
+        "LIUXIN_TEST_RUN_ID",
+        "LIUXIN_TEST_SCRATCH",
+        "LIUXIN_TEST_BACKING_VOLUME",
+    ):
+        if name in os.environ:
+            env[name] = os.environ[name]
     return env
 
 
@@ -254,26 +265,17 @@ def command(
 ) -> None:
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as output:
-        output.write(json.dumps(args) + "\n")
+        output.write("Supervised command output\n")
         output.flush()
-        process = subprocess.Popen(
+        result = run_process(
             args,
             cwd=cwd,
             env=env,
             stdout=output,
             stderr=subprocess.STDOUT,
-            start_new_session=True,
+            timeout=timeout,
         )
-        try:
-            code = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired, KeyboardInterrupt:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=5)
-            raise
+        code = result.returncode
     if code:
         raise RuntimeError(f"Command exited {code}; see {log.name}")
 
@@ -413,6 +415,16 @@ class Runner:
             raise ValueError(
                 f"{name}: requires Python {specification['python']}, got {facts['python']}"
             )
+        helper = os.environ.get("LIUXIN_TESTING_WHEEL")
+        if not helper or not Path(helper).is_file():
+            raise ValueError("Set LIUXIN_TESTING_WHEEL to the pinned helper wheel")
+        command(
+            [python, "-I", "-m", "pip", "install", helper],
+            self.work,
+            self.env,
+            self.output / f"{name}-testing-helper.log",
+            180,
+        )
         self.envs[name] = {"executable": python, **facts}
         write_json(self.output / f"{name}-interpreter.json", facts)
 
@@ -849,7 +861,8 @@ class Runner:
     def run(self) -> int:
         self.output.mkdir(parents=True, exist_ok=False)
         try:
-            with tempfile.TemporaryDirectory(prefix="liuxin-ecosystem-") as directory:
+            with Run() as owned:
+                directory = str(owned.scratch)
                 self.work = Path(directory)
                 self.env = clean_environment(self.work)
                 created = [

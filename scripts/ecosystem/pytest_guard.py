@@ -121,6 +121,8 @@ def main():
         pytest.main(
             [
                 "-q",
+                "-p",
+                "liuxin_testing.pytest_plugin",
                 "--import-mode=importlib",
                 "-o",
                 "pythonpath=",

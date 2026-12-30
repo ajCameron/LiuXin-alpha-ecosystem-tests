@@ -1,0 +1,31 @@
+name: Install pinned testing helper
+description: Build and install the development-only LiuXin-testing wheel
+inputs:
+  revision:
+    description: Full immutable LiuXin-testing commit SHA
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TESTING_REVISION: ${{ inputs.revision }}
+      run: |
+        [[ "$TESTING_REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo "revision must be a full LiuXin-testing commit SHA"; exit 1; }
+    - uses: actions/checkout@v4
+      with:
+        repository: ajCameron/LiuXin-testing
+        ref: ${{ inputs.revision }}
+        path: .testing-helper
+        persist-credentials: false
+    - shell: bash
+      run: |
+        python -m pip wheel --no-deps ./.testing-helper --wheel-dir "$RUNNER_TEMP/liuxin-testing-wheels"
+        python -m pip install "$RUNNER_TEMP"/liuxin-testing-wheels/*.whl 'pytest>=8,<10'
+        python - <<'PYTHON'
+        import os
+        from pathlib import Path
+        wheel = next((Path(os.environ['RUNNER_TEMP']) / 'liuxin-testing-wheels').glob('liuxin_testing-*.whl')).resolve()
+        with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+            output.write(f'LIUXIN_TESTING_WHEEL={wheel}\n')
+        PYTHON
