@@ -351,7 +351,9 @@ def test_command_timeout_keeps_evidence(tmp_path):
             tmp_path,
             runner.clean_environment(tmp_path),
             tmp_path / "timeout.log",
-            timeout=1,
+            # The deadline includes starting the process supervisor. Allow it
+            # to start on loaded CI workers before timing out the sleeping child.
+            timeout=5,
         )
     assert "started" in (tmp_path / "timeout.log").read_text()
 

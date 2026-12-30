@@ -17,6 +17,13 @@ from ecosystem.admission import safe_path
 # Matches the owning compression repository's reviewed .ci/install_decoders.py.
 URL = "https://www.rarlab.com/rar/unrarsrc-7.3.3.tar.gz"
 SHA256 = "d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970"
+USER_AGENT = "LiuXin-ecosystem-tests/0.1"
+
+
+def open_download(url, *, timeout):
+    """Identify the installer; upstream rejects urllib's generic user agent."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    return urllib.request.urlopen(request, timeout=timeout)
 
 
 def file_hash(path):
@@ -30,7 +37,7 @@ def install_engine(spec, output, cache):
     if cached is not None and cached.is_file():
         shutil.copyfile(cached, archive)
     else:
-        with urllib.request.urlopen(spec["url"], timeout=120) as response:
+        with open_download(spec["url"], timeout=120) as response:
             with archive.open("wb") as stream:
                 shutil.copyfileobj(response, stream)
     if file_hash(archive) != spec["archive_sha256"]:
@@ -56,7 +63,7 @@ def install_engine(spec, output, cache):
 def install(output, *, cache=None, decoder_only=False):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    with urllib.request.urlopen(URL, timeout=60) as response:
+    with open_download(URL, timeout=60) as response:
         data = response.read(4 * 1024**2 + 1)
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise ValueError("UnRAR checksum mismatch; review the upstream change")
