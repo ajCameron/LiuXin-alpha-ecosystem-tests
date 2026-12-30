@@ -1,0 +1,2 @@
+# Install the local/pinned helper wheel first; never an application runtime dependency.
+liuxin-testing[pytest]==0.1.0
